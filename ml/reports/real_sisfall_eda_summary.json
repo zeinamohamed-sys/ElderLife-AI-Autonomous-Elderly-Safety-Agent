@@ -1,0 +1,30 @@
+{
+ "windows": 35337,
+ "subjects": 38,
+ "fall_windows": 3596,
+ "fall_fraction": 0.1018,
+ "missing_values": 0,
+ "windows_by_group": {
+  "adult": 24137,
+  "elderly": 11200
+ },
+ "falls_by_group": {
+  "adult": 3446,
+  "elderly": 150
+ },
+ "windows_per_activity": {
+  "sit_stand": 5249,
+  "walking": 5048,
+  "jogging": 4925,
+  "stairs": 4620,
+  "fall": 3596,
+  "lying_down": 3499,
+  "risky_adl": 3001,
+  "car_transfer": 2761,
+  "bending": 2638
+ },
+ "smv_max_median_by_class": {
+  "0": 1.477,
+  "1": 5.292
+ }
+}
