@@ -4,14 +4,6 @@
 
 <p><strong>Multi-Modal Fall Detection, Behavioral Anomaly Telemetry & Autonomous Escalation Platform</strong></p>
 
-<p>
-  <img src="[https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)" alt="Python" />
-  <img src="[https://img.shields.io/badge/FastAPI-0.110%2B-009688?style=for-the-badge&logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-0.110%2B-009688?style=for-the-badge&logo=fastapi&logoColor=white)" alt="FastAPI" />
-  <img src="[https://img.shields.io/badge/React-18%2B-61DAFB?style=for-the-badge&logo=react&logoColor=black](https://img.shields.io/badge/React-18%2B-61DAFB?style=for-the-badge&logo=react&logoColor=black)" alt="React" />
-  <img src="[https://img.shields.io/badge/PyTorch-TCN_Temporal-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white](https://img.shields.io/badge/PyTorch-TCN_Temporal-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)" alt="PyTorch" />
-  <img src="[https://img.shields.io/badge/Docker-Compose_Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white](https://img.shields.io/badge/Docker-Compose_Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)" alt="Docker" />
-  <img src="[https://img.shields.io/badge/i18n-EN_%7C_AR_(RTL)-success?style=for-the-badge](https://img.shields.io/badge/i18n-EN_%7C_AR_(RTL)-success?style=for-the-badge)" alt="Bilingual" />
-</p>
 
 <p><em>Enterprise-grade multi-modal AI ecosystem combining real-time Computer Vision pose estimation, wearable inertial telemetry (SisFall/UniMiB), smart-home ambient behavioral modeling (CASAS), and an autonomous risk-escalation engine.</em></p>
 
