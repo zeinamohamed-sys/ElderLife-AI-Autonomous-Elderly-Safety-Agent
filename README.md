@@ -13,7 +13,7 @@
 
 *Enterprise-grade multi-modal AI ecosystem combining real-time Computer Vision pose estimation, wearable inertial telemetry (SisFall/UniMiB), smart-home ambient behavioral modeling (CASAS), and an autonomous risk-escalation engine.*
 
-[Architecture](#-system-architecture) • [Core Capabilities](#-core-engineering-capabilities) • [ML & CV Pipeline](#-multi-modal-ai--ml-pipeline) • [Quick Start](#-quick-start--deployment) • [API & BI](#-api-specifications--analytics)
+[Architecture](#-system-architecture) • [Core Capabilities](#-core-engineering-capabilities) • [Repository Structure](#-repository-architecture) • [Quick Start](#-quick-start--deployment) • [AI & ML Benchmarks](#-multi-modal-ai--ml-benchmarks)
 
 </div>
 
