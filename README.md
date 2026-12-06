@@ -1,128 +1,104 @@
-```markdown
 <div align="center">
 
-# 🛡️ ElderLife AI — Autonomous Elderly Safety & Care Orchestration Agent
+<h1>🛡️ ElderLife AI — Autonomous Elderly Safety & Care Orchestration Agent</h1>
 
-**Multi-Modal Fall Detection, Behavioral Anomaly Telemetry & Autonomous Escalation Platform**
+<p><strong>Multi-Modal Fall Detection, Behavioral Anomaly Telemetry & Autonomous Escalation Platform</strong></p>
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.110%2B-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![React](https://img.shields.io/badge/React-18%2B-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactjs.org)
-[![PyTorch](https://img.shields.io/badge/PyTorch-TCN_Temporal-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org)
-[![Docker](https://img.shields.io/badge/Docker-Compose_Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://docker.com)
-[![Bilingual](https://img.shields.io/badge/i18n-EN_%7C_AR_(RTL)-success?style=for-the-badge)]()
+<p>
+  <img src="[https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)" alt="Python" />
+  <img src="[https://img.shields.io/badge/FastAPI-0.110%2B-009688?style=for-the-badge&logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-0.110%2B-009688?style=for-the-badge&logo=fastapi&logoColor=white)" alt="FastAPI" />
+  <img src="[https://img.shields.io/badge/React-18%2B-61DAFB?style=for-the-badge&logo=react&logoColor=black](https://img.shields.io/badge/React-18%2B-61DAFB?style=for-the-badge&logo=react&logoColor=black)" alt="React" />
+  <img src="[https://img.shields.io/badge/PyTorch-TCN_Temporal-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white](https://img.shields.io/badge/PyTorch-TCN_Temporal-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)" alt="PyTorch" />
+  <img src="[https://img.shields.io/badge/Docker-Compose_Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white](https://img.shields.io/badge/Docker-Compose_Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)" alt="Docker" />
+  <img src="[https://img.shields.io/badge/i18n-EN_%7C_AR_(RTL)-success?style=for-the-badge](https://img.shields.io/badge/i18n-EN_%7C_AR_(RTL)-success?style=for-the-badge)" alt="Bilingual" />
+</p>
 
-*Enterprise-grade multi-modal AI ecosystem combining real-time Computer Vision pose estimation, wearable inertial telemetry (SisFall/UniMiB), smart-home ambient behavioral modeling (CASAS), and an autonomous risk-escalation engine.*
-
-[Architecture](#-system-architecture) • [Core Capabilities](#-core-engineering-capabilities) • [Repository Structure](#-repository-architecture) • [Quick Start](#-quick-start--deployment) • [AI & ML Benchmarks](#-multi-modal-ai--ml-benchmarks)
+<p><em>Enterprise-grade multi-modal AI ecosystem combining real-time Computer Vision pose estimation, wearable inertial telemetry (SisFall/UniMiB), smart-home ambient behavioral modeling (CASAS), and an autonomous risk-escalation engine.</em></p>
 
 </div>
 
----
+<hr />
 
-## 🎯 Executive Summary & Problem Space
+<h2>🎯 Executive Summary & Problem Space</h2>
 
-Elderly care systems traditionally suffer from **single-modality brittleness** (high false-alarm rates from standalone accelerometers or blind spots in camera-only setups) and **passive alerting** (dumping raw notifications without contextual risk orchestration).
+<p>Elderly care systems traditionally suffer from <strong>single-modality brittleness</strong> (high false-alarm rates from standalone accelerometers or blind spots in camera-only setups) and <strong>passive alerting</strong> (dumping raw notifications without contextual risk orchestration).</p>
 
-**ElderLife AI** solves this by architecting an end-to-end **Autonomous Safety Agent** that fuses heterogeneous telemetry streams—**Vision Pose Sequences**, **Wearable Inertial Sensors**, and **Ambient Smart-Home Activity**—into a unified risk scoring and autonomous decision engine, complete with bilingual (English/Arabic RTL) caregiver dashboards and executive Power BI analytics[cite: 2].
+<p><strong>ElderLife AI</strong> solves this by architecting an end-to-end <strong>Autonomous Safety Agent</strong> that fuses heterogeneous telemetry streams—<strong>Vision Pose Sequences</strong>, <strong>Wearable Inertial Sensors</strong>, and <strong>Ambient Smart-Home Activity</strong>—into a unified risk scoring and autonomous decision engine, complete with bilingual (English/Arabic RTL) caregiver dashboards and executive Power BI analytics.</p>
 
----
+<hr />
 
-## 🏗️ System Architecture
+<h2>🏗️ End-to-End System Architecture</h2>
 
-```mermaid
-flowchart TD
-    subgraph Edge_Ingestion ["1. Multi-Modal Telemetry Ingestion"]
-        CAM["🎥 Video / Edge Camera\n(MediaPipe Pose Landmarker)"]
-        IMU["⌚ Wearable Accelerometer\n(SisFall / UniMiB Streams)"]
-        IOT["🏠 Smart Home Sensors\n(CASAS Ambient Logs)"]
-    end
+<p>The platform operates across four decoupled architectural tiers to guarantee low-latency edge inference, stateful clinical orchestration, and zero-fatigue alerting:</p>
 
-    subgraph Inference_Layer ["2. ML & Temporal Deep Learning Layer"]
-        TCN["🧠 PyTorch Temporal ConvNet\n(fall_tcn.pt - Sequence Modeling)"]
-        ET["🌲 ExtraTrees / Ensemble Classifiers\n(unimib_fall & accel_fall.joblib)"]
-        RISK["⚖️ Composite Risk & Anomaly Engine\n(risk_service.py & risk_model.json)"]
-    end
+<table>
+  <thead>
+    <tr>
+      <th>Layer</th>
+      <th>Subsystem Components</th>
+      <th>Engineering Responsibility</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>1. Multi-Modal Telemetry Ingestion</strong></td>
+      <td>Edge Video Stream, Wearable IMU (SisFall/UniMiB), Smart-Home Sensors (CASAS)</td>
+      <td>Captures 33-point skeletal keypoints, tri-axial acceleration windows, and ambient room transitions in real time.</td>
+    </tr>
+    <tr>
+      <td><strong>2. ML & Temporal Inference Layer</strong></td>
+      <td>PyTorch TCN (<code>fall_tcn.pt</code>), ExtraTrees Ensemble (<code>unimib_fall_extratrees.joblib</code>), Composite Risk Scorer</td>
+      <td>Executes spatio-temporal fall classification, activity recognition, and longitudinal anomaly scoring.</td>
+    </tr>
+    <tr>
+      <td><strong>3. Autonomous Agent & Backend Core</strong></td>
+      <td>FastAPI REST Core, Autonomous Decision Engine (<code>decision.py</code>), Alert Throttler (<code>throttle.py</code>), Medication Scheduler</td>
+      <td>Cross-references fall probabilities with patient clinical profiles, suppresses duplicate alarms, and triggers progressive escalation.</td>
+    </tr>
+    <tr>
+      <td><strong>4. Presentation & Executive BI</strong></td>
+      <td>React + Vite Bilingual Portal (EN/AR RTL), Self-Check-In Interface, Power BI Suite (DAX & Power Query)</td>
+      <td>Delivers real-time caregiver alerts, senior medication check-ins, and longitudinal clinical KPI dashboards.</td>
+    </tr>
+  </tbody>
+</table>
 
-    subgraph Autonomous_Core ["3. Backend & Autonomous Agent Core (FastAPI)"]
-        AGENT["🤖 Autonomous Decision Engine\n(decision.py & service.py)"]
-        SCHED["💊 Medication & Care Scheduler\n(Alembic / SQLAlchemy DB)"]
-        THROT["🛡️ Alert Throttling & Escalation\n(notifications.py & throttle.py)"]
-    end
+<hr />
 
-    subgraph Presentation ["4. Client & Executive Analytics Layer"]
-        WEB["💻 Bilingual Web Portal (EN/AR)\n(React + Vite Dashboard)"]
-        PBI["📊 Executive Care Analytics\n(Power BI DAX & Power Query)"]
-    end
+<h2>🚀 Core Engineering Capabilities</h2>
 
-    CAM --> TCN
-    IMU --> ET
-    IOT --> RISK
-    TCN --> RISK
-    ET --> RISK
-    RISK --> AGENT
-    SCHED --> AGENT
-    AGENT --> THROT
-    THROT --> WEB
-    SCHED --> PBI
-    RISK --> PBI
+<h3>1. Multi-Modal Fall & Anomaly Detection</h3>
+<ul>
+  <li><strong>Spatio-Temporal Vision Pipeline (<code>fall_detection/</code> & <code>computer_vision/</code>):</strong> Extracts 33-point skeletal keypoints via MediaPipe (<code>pose_landmarker_lite.task</code>), engineers kinematic velocity and joint-angle features, and runs sequence inference using a custom <strong>PyTorch Temporal Convolutional Network (<code>fall_tcn.pt</code>)</strong> benchmarked against Random Forest, Logistic Regression, and Rule-Based baselines.</li>
+  <li><strong>Inertial Wearable Telemetry (<code>ml/</code> & <code>backend/app/</code>):</strong> Processes tri-axial accelerometer windows trained on real-world <strong>SisFall</strong> and <strong>UniMiB SHAR</strong> datasets (<code>unimib_fall_extratrees.joblib</code>, <code>real_sisfall_fall.joblib</code>) to detect sudden impact and post-fall immobility.</li>
+  <li><strong>Ambient Smart-Home Behavioral Modeling:</strong> Evaluates daily living routines (ADL) using <strong>CASAS</strong> smart-home telemetry to detect subtle deviations, prolonged inactivity, or wandering anomalies before critical incidents occur.</li>
+</ul>
 
-```
+<h3>2. Autonomous Decision & Escalation Engine (<code>ElderLife_AI_Agent_MVP/</code>)</h3>
+<ul>
+  <li><strong>Context-Aware Triage (<code>decision.py</code>):</strong> Evaluates incident severity by cross-referencing immediate fall probabilities with longitudinal patient risk profiles, medication adherence status, and time-of-day context.</li>
+  <li><strong>Intelligent Alert Throttling (<code>throttle.py</code>):</strong> Prevents caregiver alarm fatigue via stateful deduplication, cooldown windows, and progressive escalation tiers (Caregiver → Emergency Contact → Medical Dispatch).</li>
+</ul>
 
----
+<h3>3. Clinical & Care Operations Backend (<code>backend/</code>)</h3>
+<ul>
+  <li><strong>Production REST API:</strong> Built on <strong>FastAPI</strong> with modular routers (<code>alerts</code>, <code>analytics</code>, <code>auth_admin</code>, <code>careplan</code>, <code>dashboard</code>, <code>elder_self</code>, <code>elderly</code>, <code>events</code>, <code>medications</code>, <code>sensors</code>, <code>demo</code>).</li>
+  <li><strong>Database & Schema Governance:</strong> Managed via <strong>SQLAlchemy</strong> and <strong>Alembic</strong> versioned migrations (<code>0001_baseline.py</code>, <code>0002_medication_schedules.py</code>), supporting both zero-config SQLite (<code>elderlife4.db</code>) and production PostgreSQL.</li>
+  <li><strong>Automated Medication Scheduler:</strong> Background worker (<code>medication_scheduler.py</code>) tracking dosage schedules, missed-dose alerts, and compliance metrics.</li>
+</ul>
 
-## 🚀 Core Engineering Capabilities
+<h3>4. Bilingual Caregiver UI & Executive BI (<code>frontend/</code> & <code>power_bi/</code>)</h3>
+<ul>
+  <li><strong>Full EN/AR Localization (<code>i18n</code>):</strong> Native right-to-left (RTL) Arabic and English interfaces across both backend API responses (<code>backend/app/i18n.py</code>) and the React/Vite frontend (<code>ar.js</code>, <code>en.js</code>).</li>
+  <li><strong>Self-Check-In Portal:</strong> Dedicated simplified interface (<code>elder_self.py</code>) enabling seniors to log daily wellness check-ins and confirm medication intake.</li>
+  <li><strong>Power BI Clinical Suite:</strong> Turnkey ETL pipeline (<code>power_query.m</code>), semantic data dictionary, and clinical KPIs (<code>measures.dax</code>) for longitudinal risk auditing.</li>
+</ul>
 
-### 1. Multi-Modal Fall & Anomaly Detection
+<hr />
 
-* **Spatio-Temporal Vision Pipeline (`fall_detection/` & `computer_vision/`):** Extracts 33-point skeletal keypoints via MediaPipe (`pose_landmarker_lite.task`), engineers kinematic velocity/angle features, and runs sequence inference using a custom **PyTorch Temporal Convolutional Network (`fall_tcn.pt`)** benchmarked against Random Forest, Logistic Regression, and Rule-Based baselines.
+<h2>📂 Repository Architecture</h2>
 
-
-* **Inertial Wearable Telemetry (`ml/` & `backend/app/`):** Processes tri-axial accelerometer windows trained on real-world **SisFall** and **UniMiB SHAR** datasets (`unimib_fall_extratrees.joblib`, `real_sisfall_fall.joblib`) to detect sudden impact and post-fall immobility.
-
-
-* **Ambient Smart-Home Behavioral Modeling:** Evaluates daily living routines (ADL) using **CASAS** smart-home telemetry to detect subtle deviations, prolonged inactivity, or wandering anomalies before critical incidents occur.
-
-
-
-### 2. Autonomous Decision & Escalation Engine (`ElderLife_AI_Agent_MVP/`)
-
-* **Context-Aware Triage (`decision.py`):** Evaluates incident severity by cross-referencing immediate fall probabilities with longitudinal patient risk profiles, medication adherence status, and time-of-day context.
-
-
-* **Intelligent Alert Throttling (`throttle.py`):** Prevents caregiver alarm fatigue via stateful deduplication, cooldown windows, and progressive escalation tiers (Caregiver → Emergency Contact → Medical Dispatch).
-
-
-
-### 3. Clinical & Care Operations Backend (`backend/`)
-
-* **Production REST API:** Built on **FastAPI** with modular routers (`alerts`, `analytics`, `auth_admin`, `careplan`, `dashboard`, `elder_self`, `elderly`, `events`, `medications`, `sensors`, `demo`).
-
-
-* **Database & Schema Governance:** Managed via **SQLAlchemy** and **Alembic** versioned migrations (`0001_baseline.py`, `0002_medication_schedules.py`), supporting both zero-config SQLite (`elderlife4.db`) and production PostgreSQL.
-
-
-* **Automated Medication Scheduler:** Background worker (`medication_scheduler.py`) tracking dosage schedules, missed-dose alerts, and compliance metrics.
-
-
-
-### 4. Bilingual Caregiver UI & Executive BI (`frontend/` & `power_bi/`)
-
-* **Full EN/AR Localization (`i18n`):** Native right-to-left (RTL) Arabic and English interfaces across both backend API responses (`backend/app/i18n.py`) and the React/Vite frontend (`ar.js`, `en.js`).
-
-
-* **Self-Check-In Portal:** Dedicated simplified interface (`elder_self.py`) enabling seniors to log daily wellness check-ins and confirm medication intake.
-
-
-* **Power BI Clinical Suite:** Turnkey ETL pipeline (`power_query.m`), semantic data dictionary, and clinical KPIs (`measures.dax`) for longitudinal risk auditing.
-
-
-
----
-
-## 📂 Repository Architecture
-
-```text
+<pre>
 ElderLife-AI-Autonomous-Elderly-Safety-Agent/
 ├── backend/                        # FastAPI Core Application & REST Endpoints
 │   ├── alembic/                    # Database schema migrations
@@ -157,53 +133,32 @@ ElderLife-AI-Autonomous-Elderly-Safety-Agent/
 ├── Stop-ElderLife.bat              # Graceful service teardown script
 ├── Demo-Fall-Video.bat             # Live computer-vision fall detection demo runner
 └── docker-compose.yml              # Multi-container orchestration (Backend + Frontend)
+</pre>
 
-```
+<hr />
 
----
+<h2>⚡ Quick Start & Deployment</h2>
 
-## ⚡ Quick Start & Deployment
+<h3>Option A: One-Click Windows Execution (Recommended for Local Demo)</h3>
+<p>The repository includes automated orchestration scripts for instant setup and demonstration on Windows:</p>
+<ol>
+  <li><strong>Launch Full Stack (Backend + Frontend):</strong> Run <code>Start-ElderLife.bat</code></li>
+  <li><strong>Run Live Computer Vision Fall Detection Demo (using <code>fall_demo.mp4</code>):</strong> Run <code>Demo-Fall-Video.bat</code></li>
+  <li><strong>Stop All Services:</strong> Run <code>Stop-ElderLife.bat</code></li>
+</ol>
 
-### Option A: One-Click Windows Execution (Recommended for Local Demo)
-
-The repository includes automated orchestration scripts for instant setup and demonstration on Windows:
-
-1. **Launch Full Stack (Backend + Frontend):**
-```bat
-Start-ElderLife.bat
-
-```
-
-
-2. **Run Live Computer Vision Fall Detection Demo (using `fall_demo.mp4`):**
-```bat
-Demo-Fall-Video.bat
-
-```
-
-
-3. **Stop All Services:**
-```bat
-Stop-ElderLife.bat
-
-```
-
-
-
-### Option B: Docker Compose (Production / Cross-Platform)
-
-```bash
+<h3>Option B: Docker Compose (Production / Cross-Platform)</h3>
+<pre>
 cp .env.example .env
 docker-compose up --build -d
+</pre>
+<ul>
+  <li><strong>Frontend Dashboard:</strong> <code>http://localhost:5173</code></li>
+  <li><strong>Backend API & Swagger Docs:</strong> <code>http://localhost:8000/docs</code></li>
+</ul>
 
-```
-
-* **Frontend Dashboard:** `http://localhost:5173` (or configured container port)
-* **Backend API & Swagger Docs:** `http://localhost:8000/docs`
-
-### Option C: Manual Developer Setup
-
-```bash
+<h3>Option C: Manual Developer Setup</h3>
+<pre>
 # 1. Backend Setup
 cd backend
 pip install -r requirements.txt -r requirements-ml.txt
@@ -214,30 +169,64 @@ uvicorn app.main:app --reload --port 8000
 cd ../frontend
 npm install
 npm run dev
+</pre>
 
-```
+<hr />
 
----
+<h2>🧠 Multi-Modal AI & ML Benchmarks</h2>
 
-## 🧠 Multi-Modal AI & ML Benchmarks
+<p>All models are backed by reproducible training pipelines (<code>ml/training/</code> & <code>fall_detection/scripts/</code>), ablation studies, and automated evaluation reports located in <code>docs/MODEL_EVALUATION.md</code> and <code>fall_detection/reports/showcase.html</code>:</p>
 
-All models are backed by reproducible training pipelines (`ml/training/` & `fall_detection/scripts/`), ablation studies, and automated evaluation reports located in `docs/MODEL_EVALUATION.md` and `fall_detection/reports/showcase.html`:
+<table>
+  <thead>
+    <tr>
+      <th>Modality</th>
+      <th>Model Architecture</th>
+      <th>Dataset / Domain</th>
+      <th>Artifact</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Computer Vision</strong></td>
+      <td>Temporal Convolutional Network (TCN)</td>
+      <td>URFD / Pose Sequences (33 Landmarks)</td>
+      <td><code>fall_detection/models/fall_tcn.pt</code></td>
+    </tr>
+    <tr>
+      <td><strong>Wearable IMU</strong></td>
+      <td>ExtraTrees Ensemble Classifier</td>
+      <td>UniMiB SHAR & SisFall Accelerometry</td>
+      <td><code>unimib_fall_extratrees.joblib</code></td>
+    </tr>
+    <tr>
+      <td><strong>Activity Recognition</strong></td>
+      <td>Gradient Boosted / RF Classifier</td>
+      <td>SisFall ADL vs. Fall Windows</td>
+      <td><code>real_sisfall_activity.joblib</code></td>
+    </tr>
+    <tr>
+      <td><strong>Ambient Smart Home</strong></td>
+      <td>Behavioral Baseline & Anomaly Detector</td>
+      <td>CASAS Smart-Home Sensor Logs</td>
+      <td><code>ml/training/casas_baselines.py</code></td>
+    </tr>
+    <tr>
+      <td><strong>Clinical Risk</strong></td>
+      <td>Multi-Factor Weighted Risk Scorer</td>
+      <td>Longitudinal Vitals, Meds & Alerts</td>
+      <td><code>backend/app/models/risk_model.json</code></td>
+    </tr>
+  </tbody>
+</table>
 
-| Modality | Model Architecture | Dataset / Domain | Artifact |
-| --- | --- | --- | --- |
-| **Computer Vision** | Temporal Convolutional Network (TCN) | URFD / Pose Sequences (33 Landmarks) | `fall_detection/models/fall_tcn.pt` |
-| **Wearable IMU** | ExtraTrees Ensemble Classifier | UniMiB SHAR & SisFall Accelerometry | `unimib_fall_extratrees.joblib` |
-| **Activity Recognition** | Gradient Boosted / RF Classifier | SisFall ADL vs. Fall Windows | `real_sisfall_activity.joblib` |
-| **Ambient Smart Home** | Behavioral Baseline & Anomaly Detector | CASAS Smart-Home Sensor Logs | `ml/training/casas_baselines.py` |
-| **Clinical Risk** | Multi-Factor Weighted Risk Scorer | Longitudinal Vitals, Meds & Alerts | `backend/app/models/risk_model.json` |
+<hr />
 
----
+<h2>🧪 Verification & Quality Assurance</h2>
 
-## 🧪 Verification & Quality Assurance
+<p>The codebase enforces strict engineering reliability through multi-layer automated test suites across every subsystem:</p>
 
-The codebase enforces strict engineering reliability through multi-layer automated test suites across every subsystem:
-
-```bash
+<pre>
 # Run Master Validation Suite
 python tests/run_all.py
 
@@ -247,21 +236,16 @@ pytest fall_detection/tests/
 pytest ml/tests/
 pytest computer_vision/tests/
 node frontend/tests/run.mjs
+</pre>
 
-```
+<hr />
 
----
+<h2>📚 Technical Documentation Index</h2>
 
-## 📚 Technical Documentation Index
-
-* **System Architecture & Design:** `docs/ARCHITECTURE.md` | `docs/SYSTEM_DESIGN.md`
-* **API Reference & Contracts:** `docs/API_DOCUMENTATION.md` | `fall_detection/docs/api-contract.md`
-* **Database Schema & ERD:** `docs/DATABASE_ERD.md` | `data_preparation_and_db/ERD - photo.png`
-* **ML Governance & Model Cards:** `fall_detection/docs/model-card.md` | `docs/MODEL_EVALUATION.md` | `docs/FEATURE_ENGINEERING.md`
-* **Business Intelligence Guide:** `docs/POWER_BI_GUIDE.md` | `power_bi/dashboard_spec.md`
-
-
-
-```
-
-```
+<ul>
+  <li><strong>System Architecture & Design:</strong> <code>docs/ARCHITECTURE.md</code> | <code>docs/SYSTEM_DESIGN.md</code></li>
+  <li><strong>API Reference & Contracts:</strong> <code>docs/API_DOCUMENTATION.md</code> | <code>fall_detection/docs/api-contract.md</code></li>
+  <li><strong>Database Schema & ERD:</strong> <code>docs/DATABASE_ERD.md</code> | <code>data_preparation_and_db/ERD - photo.png</code></li>
+  <li><strong>ML Governance & Model Cards:</strong> <code>fall_detection/docs/model-card.md</code> | <code>docs/MODEL_EVALUATION.md</code> | <code>docs/FEATURE_ENGINEERING.md</code></li>
+  <li><strong>Business Intelligence Guide:</strong> <code>docs/POWER_BI_GUIDE.md</code> | <code>power_bi/dashboard_spec.md</code></li>
+</ul>
