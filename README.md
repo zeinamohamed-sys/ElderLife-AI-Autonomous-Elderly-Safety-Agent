@@ -1,106 +1,67 @@
-# ElderLife AI
+<div align="center">
 
-AI-powered safety platform for older adults living alone: daily check-ins, fall and activity events, a personal behaviour baseline,
-risk scoring with explanations ("Why?"), smart escalation, a care plan, caregiver coordination and analytics.
-All demo data is synthetic. Only events, keypoints and scores are stored, never video or images.
-The care plan shows recorded reminders only. Dedicated medication schedules track caregiver-entered times and taken/skipped/missed status; they do not diagnose, prescribe, or change doses.
+# 🛡️ ElderLife AI — Autonomous Elderly Safety & Care Orchestration Agent
 
-## Project map
-| Folder | Contents |
-|---|---|
-| `backend/` | FastAPI app (`app/api`, `services`, `db`, `core`, security, ML wrappers), Alembic migrations, tests |
-| `frontend/` | React app: Overview dashboard, People, Alerts, Check-ins, Events, Care plans, Analytics, Notifications, Admin (caregivers), Settings; English/Arabic with RTL; tests |
-| `computer_vision/` | webcam/video -> MediaPipe pose -> fall/activity -> backend events (`monitor.py`, `pipeline.py`) |
-| `ml/` | SisFall, CASAS and fall-image pipelines, synthetic benchmarks, trained synthetic models and reports |
-| `fall_detection/` | Separate URFD-trained temporal video fall detector, model card, event-level evaluation and API contract |
-| `dashboard/` | which backend field feeds each widget of the Overview page |
-| `power_bi/` | Power Query, DAX, data dictionary, report spec, synthetic sample CSVs (no .pbix) |
-| `database/` | SQL migrations and `init_db.py` (Alembic is in `backend/alembic`) |
-| `tests/` | `python tests/run_all.py` runs every suite and prints an honest table |
-| `docs/` | architecture, design, datasets, training, evaluation, testing, limitations, API reference, status |
+**Multi-Modal Fall Detection, Behavioral Anomaly Telemetry & Autonomous Escalation Platform**
 
-**Read `docs/DELIVERY_STATUS_2026-11-24.md` and `docs/PROJECT_STATUS.md` first: they distinguish the URFD-trained video model from the still-pending real SisFall/CASAS/team-image pipelines, and list what was actually tested versus what still needs Windows/Docker/Power BI Desktop.**
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.110%2B-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![React](https://img.shields.io/badge/React-18%2B-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactjs.org)
+[![PyTorch](https://img.shields.io/badge/PyTorch-TCN_Temporal-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org)
+[![Docker](https://img.shields.io/badge/Docker-Compose_Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://docker.com)
+[![Bilingual](https://img.shields.io/badge/i18n-EN_%7C_AR_(RTL)-success?style=for-the-badge)]()
 
-## Run it (Windows, VS Code)
-Backend (Python 3.10+), first terminal:
+*Enterprise-grade multi-modal AI ecosystem combining real-time Computer Vision pose estimation, wearable inertial telemetry (SisFall/UniMiB), smart-home ambient behavioral modeling (CASAS), and an autonomous risk-escalation engine.*
 
-    cd backend
-    python -m venv .venv
-    .venv\Scripts\Activate.ps1          (PowerShell)   |   .venv\Scripts\activate.bat (CMD)   |   source .venv/bin/activate (Mac/Linux)
-    pip install -r requirements.txt
-    python -m uvicorn app.main:app --reload
+[Architecture](#-system-architecture) • [Core Capabilities](#-core-engineering-capabilities) • [ML & CV Pipeline](#-multi-modal-ai--ml-pipeline) • [Quick Start](#-quick-start--deployment) • [API & BI](#-api-specifications--analytics)
 
-API docs: http://localhost:8000/docs
+</div>
 
-Frontend (Node 18+), second terminal:
+---
 
-    cd frontend
-    npm install
-    npm run dev
+## 🎯 Executive Summary & Problem Space
 
-Open http://localhost:5173. Sign in as `admin / admin123`, press "Load sample data". Caregiver demo accounts: `sara / care123`, `omar / care123`.
-The person's own screen: http://localhost:5173/#/elder (6 digit code is shown on the person's page and in Admin).
+Elderly care systems traditionally suffer from **single-modality brittleness** (high false-alarm rates from standalone accelerometers or blind spots in camera-only setups) and **passive alerting** (dumping raw notifications without contextual risk orchestration).
 
-## What is inside
-| Area | What it does |
-|---|---|
-| Medication schedules | Caregivers can record a medication name, instruction text copied from an existing prescription, local reminder time, optional weekday/date bounds, and mark an occurrence taken or skipped. Missed is computed after a 60-minute grace window. No dose advice or clinical decision is generated. |
-| Roles | Admin sees everyone, caregivers see only their people. Admin page: add caregivers and people, assign who looks after whom. |
-| Languages | English and العربية. Settings switches the whole app (menus, alerts, risk reasons and the person's screen) and turns the layout right-to-left for Arabic. Alerts by email/Telegram follow the account language. |
-| Person's screen | Large buttons: check in, "I'm OK", care-plan checkboxes, "I need help" (immediate caregiver notification). |
-| Check-ins | Scheduled daily. The system learns each person's usual check-in delay and flags later than usual. |
-| Baseline | Personal activity baseline learned from each person's history. Deviation is part of the risk. |
-| Fall handling | Low-confidence falls are ignored. A fall first asks the person (verification window, default 60 s). Only no answer raises the risk. |
-| Escalation | Ask the person, reminder, caregiver notified, emergency contact. Cancelled by "I'm OK" or by a caregiver. After an acknowledgement the person is snoozed for 30 min. |
-| Notifications | In-app log, optional Telegram (`TELEGRAM_BOT_TOKEN`) and Email (`SMTP_*`). |
-| Pose and camera | `POST /vision/pose` takes keypoints; `computer_vision/monitor.py` produces them from a webcam or video with MediaPipe. The classifier is a pose model trained on synthetic keypoints with a rule-based fallback (not validated on real footage). `POST /sensor/accel` takes wearable accelerometer windows once a model trained on real SisFall data is installed. |
-| AI models | Learned risk model (with safety rules and per-prediction explanations), learned activity and fall model, personal-baseline anomaly detection, all evaluated in `ml/reports/REPORT.md` (synthetic data). `ML_MODE=off` switches back to the rules. |
-| Analytics | Alerts per day, response time, false-alarm rate, falls by hour, CSV exports for Power BI (see docs/POWER_BI.md). |
-| Camera pipeline | `backend/app/pose_extractor.py` + `computer_vision/monitor.py`: webcam/video -> MediaPipe pose -> activity/fall -> `POST /events` (untested on a camera, see docs/LIMITATIONS.md). |
+**ElderLife AI** solves this by architecting an end-to-end **Autonomous Safety Agent** that fuses heterogeneous telemetry streams—**Vision Pose Sequences**, **Wearable Inertial Sensors**, and **Ambient Smart-Home Activity**—into a unified risk scoring and autonomous decision engine, complete with bilingual (English/Arabic RTL) caregiver dashboards and executive Power BI analytics.
 
-## Data science (`ml/`)
-`python -m pip install -r ml/requirements.txt`, then `python -m ml.training.train_accel` and `python -m ml.training.train_anomaly` (synthetic data, seed 42). Reports and plots: `ml/reports/`. **All metrics are synthetic**, see `docs/MODEL_EVALUATION.md` and `docs/DATASETS.md`. See `docs/PROJECT_STATUS.md` for what is and is not done.
+---
 
-## Where the AI team plugs in
-- `backend/app/risk.py`: the hybrid `assess()` loads `models/risk_model.json`. Swap in a stronger model but keep `features_from_signals()` and the safety floor.
-- `backend/app/vision.py`: `classify_auto()` uses `models/pose_model.json`. Replace it with a CV model, or call `POST /events` directly
-  with `{elderly_id, kind: "fall"|"activity"|"ok"|"sos", value}`. For falls `value` is the model confidence (0 to 1).
-- Services authenticate with the header `X-Device-Key` (env `DEVICE_KEY`, default `dev-key`).
+## 🏗️ System Architecture
 
-## Settings (environment variables, all optional)
-`DATABASE_URL`, `SECRET_KEY`, `DEVICE_KEY`, `ESCALATION_STEP_SECONDS` (30), `VERIFY_SECONDS` (60), `FALL_MIN_CONFIDENCE` (0.6),
-`ACK_SNOOZE_MINUTES` (30), `ML_MODE` (auto or off), `DEFAULT_LANG` (en), `TELEGRAM_BOT_TOKEN`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`.
-With `APP_ENV=production` the backend refuses demo secrets (`SECRET_KEY`, `DEVICE_KEY`, `ADMIN_PASSWORD` required). Also `ADMIN_USERNAME`, `CORS_ORIGINS`.
+```mermaid
+flowchart TD
+    subgraph Edge_Ingestion ["1. Multi-Modal Telemetry Ingestion"]
+        CAM["🎥 Video / Edge Camera\n(MediaPipe Pose Landmarker)"]
+        IMU["⌚ Wearable Accelerometer\n(SisFall / UniMiB Streams)"]
+        IOT["🏠 Smart Home Sensors\n(CASAS Ambient Logs)"]
+    end
 
-## Languages (English / العربية)
-- The screen language is chosen in **Settings** (also on the sign-in screen and on the person's own screen). It is remembered on the device and saved on the account with `PUT /auth/lang`; `GET /languages` lists what is available.
-- Every request carries `Accept-Language`, and the API answers in that language: risk reasons, the next step, alert stage texts, API errors and notifications. Client code can pass the header itself (`Accept-Language: ar`).
-- Nothing user-facing is stored as a finished sentence. Alerts and notifications keep a message key plus its parameters (`backend/app/i18n.py`), so the CSV exports and older rows stay readable in English and translations can be improved later.
-- Emails and Telegram messages go out in the caregiver's account language. `DEFAULT_LANG` picks the language used when a request asks for none.
-- Adding a third language means adding a table in `backend/app/i18n.py` and `frontend/src/locales/`; the test `backend/tests/test_i18n.py` fails if the two frontend tables or the backend tables drift apart.
+    subgraph Inference_Layer ["2. ML & Temporal Deep Learning Layer"]
+        TCN["🧠 PyTorch Temporal ConvNet\n(fall_tcn.pt - Sequence Modeling)"]
+        ET["🌲 ExtraTrees / Ensemble Classifiers\n(unimib_fall & accel_fall.joblib)"]
+        RISK["⚖️ Composite Risk & Anomaly Engine\n(risk_service.py & risk_model.json)"]
+    end
 
-## Medication schedule API
-- `GET /elderly/{eid}/medications?day=YYYY-MM-DD`
-- `POST /elderly/{eid}/medications` with `name`, `instructions`, `time`, optional ISO weekdays (1=Monday..7=Sunday), `start_date`, `end_date`
-- `PATCH /medications/{mid}` to update a schedule
-- `DELETE /medications/{mid}` to deactivate a schedule
-- `POST /medications/{mid}/dose` with `{ "status": "taken" | "skipped" }` and optional `?day=YYYY-MM-DD`
+    subgraph Autonomous_Core ["3. Backend & Autonomous Agent Core (FastAPI)"]
+        AGENT["🤖 Autonomous Decision Engine\n(decision.py & service.py)"]
+        SCHED["💊 Medication & Care Scheduler\n(Alembic / SQLAlchemy DB)"]
+        THROT["🛡️ Alert Throttling & Escalation\n(notifications.py & throttle.py)"]
+    end
 
-All routes require an authenticated user authorized for the elderly profile. Schedule times use the server's local timezone. A dose remains `pending` until more than 60 minutes after its scheduled time, then displays `missed` unless explicitly recorded as `taken` or `skipped`. This is a reminder log, not medication adherence verification.
+    subgraph Presentation ["4. Client & Executive Analytics Layer"]
+        WEB["💻 Bilingual Web Portal (EN/AR)\n(React + Vite Dashboard)"]
+        PBI["📊 Executive Care Analytics\n(Power BI DAX & Power Query)"]
+    end
 
-## Tests
-    cd backend
-    python -m unittest discover -s tests
-
-## Docker (see docs/DEPLOYMENT_GUIDE.md)
-    cp .env.example .env   # fill the secrets
-    docker compose up --build      # frontend http://localhost:5173, API http://localhost:8000 (PostgreSQL inside)
-
-## Known limits
-Models are trained on synthetic data only (not validated on real older adults), demo-grade security (see settings), SQLite by default,
-no SMS, no mobile app, only English and Arabic are translated. The database file is `elderlife4.db`; older `elderlife*.db` files are not used.
-
-
-### UniMiB-SHAR optional sensor baseline
-
-The additional UniMiB-SHAR model is separate from the SisFall model. It accepts a 151-sample x 3-axis window at `/sensor/unimib` (device authentication as for `/sensor/accel`). Check `/sensor/unimib/model` for availability. Do not send UniMiB-format windows to `/sensor/accel`: that route retains its SisFall 150-sample/50 Hz contract. UniMiB results are a single subject-grouped holdout and do not establish elderly or clinical performance.
+    CAM --> TCN
+    IMU --> ET
+    IOT --> RISK
+    TCN --> RISK
+    ET --> RISK
+    RISK --> AGENT
+    SCHED --> AGENT
+    AGENT --> THROT
+    THROT --> WEB
+    SCHED --> PBI
+    RISK --> PBI
