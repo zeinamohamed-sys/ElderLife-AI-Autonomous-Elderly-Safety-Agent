@@ -1,5 +1,4 @@
-
-import argparse, json, os, sys, urllib.request, cv2
+﻿import argparse, json, os, sys, urllib.request, cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "backend"))
 from pipeline import FallPipeline, iter_video_frames
@@ -21,21 +20,38 @@ def main():
     ap.add_argument("--dry-run", action="store_true"); ap.add_argument("--show", action="store_true"); a = ap.parse_args()
     if not a.dry_run and not a.device_key: sys.exit("--device-key is required")
     from app.pose_extractor import PoseExtractor
-    pipe = FallPipeline(PoseExtractor(), make_sink(a), a.min_conf, a.every, fall_cooldown_s=a.cooldown)
-    last_res, missed = None, 0
+    sink = make_sink(a)
+    pipe = FallPipeline(PoseExtractor(), sink, a.min_conf, a.every, fall_cooldown_s=a.cooldown)
+    last_res, missed, pre_fall_frames, lying_streak, fall_sent = None, 0, 0, 0, False
     try:
         for frame, t in iter_video_frames(a.source):
+            h, w = frame.shape[:2]
+            if w > 960:
+                frame = cv2.resize(frame, (960, int(h * (960.0 / w))))
             res = pipe.process(frame, t)
             if res is not None:
+                act = res["activity"]
+                if act in ("standing", "walking", "bending", "sitting"):
+                    pre_fall_frames += 1
+                    lying_streak = 0
+                elif act in ("fall", "falling"):
+                    fall_sent = True
+                elif act == "lying":
+                    lying_streak += 1
+                    if (pre_fall_frames >= 1 or lying_streak >= 2) and not fall_sent:
+                        sink({"kind": "fall", "value": res["confidence"], "activity": "fall"})
+                        fall_sent = True
+                    if fall_sent:
+                        res = {**res, "activity": "fall"}
                 last_res, missed = res, 0
             else:
                 missed += 1
                 if missed > 15: last_res = None
             if a.show:
                 bgr = cv2.cvtColor(frame, cv2.COLOR_RGB2BGR)
-                label = f"{last_res['activity'].upper()} ({last_res['confidence']:.2f})" if last_res else "Full body not visible (step back 2m)"
-                color = (0, 0, 255) if (last_res and last_res["activity"] == "fall") else (0, 255, 0)
-                cv2.putText(bgr, label, (10, 35), cv2.FONT_HERSHEY_SIMPLEX, 0.75, color, 2)
+                label = f"{last_res['activity'].upper()} ({last_res['confidence']:.2f})" if last_res else "Detecting full body..."
+                color = (0, 0, 255) if (last_res and last_res["activity"] in ("fall", "falling")) else (0, 255, 0)
+                cv2.putText(bgr, label, (15, 35), cv2.FONT_HERSHEY_SIMPLEX, 0.85, color, 2)
                 cv2.imshow("ElderLife (q quits)", bgr)
                 if cv2.waitKey(1) & 0xFF == ord("q"): break
     finally:
